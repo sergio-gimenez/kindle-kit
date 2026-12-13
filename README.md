@@ -13,9 +13,11 @@ You build it once per person; they never see a settings menu.
 ![Kindle](https://img.shields.io/badge/Kindle-jailbroken-orange)
 ![Android](https://img.shields.io/badge/Android-supported-3ddc84)
 
-<img src="docs/bottom-bar.png" alt="SimpleUI bottom bar with a Download button" width="640">
-
 </div>
+
+<p align="center">
+  <img src="docs/hero.png" alt="Home screen with the book being read, the Download button opening a grid of covers, and a book's details with a Download button" width="100%">
+</p>
 
 ---
 
@@ -39,6 +41,16 @@ That's fine for you. It's not fine for your partner, your parents or your in-law
 | ☁️ **One-tap downloads** | **Download** opens [OPDS Plus](https://github.com/greywolf1499/opds_plus.koplugin) directly on your library, as a grid of covers. Tap a book, it downloads. |
 | 🔄 **Progress that follows them** | Reading position syncs to your server through the KOReader sync protocol, with their own account. |
 | 🌍 **Their language** | Interface language set for them (Spanish by default). Wi-Fi turns on by itself when needed. |
+
+## A closer look
+
+<p align="center">
+  <img src="docs/more.png" alt="Library on the device, a page of Pride and Prejudice, and the reader menu with an Exit button" width="100%">
+</p>
+
+<sub>Screenshots: KOReader v2026.07.1 with a kit built by this project, at Kindle Paperwhite
+resolution, shown in e-ink grayscale. Books are public-domain editions from
+[Project Gutenberg](https://www.gutenberg.org).</sub>
 
 ## How it works
 
@@ -86,6 +98,7 @@ $EDITOR site.env personas/alice.env
    drive while KOReader is running).
 2. Copy **everything inside** `out/alice/` to the root of the Kindle drive, then eject.
 3. Open KUAL → **kindle-kit** → **1. Set up KOReader**. KOReader opens, configured.
+   SimpleUI greets you once with a short welcome: pick a layout or just close it.
 4. Back in KUAL → **kindle-kit** → **2. Start KOReader on boot**. The Kindle reboots
    and comes back in KOReader.
 
@@ -120,7 +133,7 @@ being merged. There is no iOS version of KOReader.
 
 | Variable | |
 |---|---|
-| `OPDS_USER`, `OPDS_PASS` | Their OPDS account |
+| `OPDS_USER`, `OPDS_PASS` | Their OPDS account (leave empty for a public catalog) |
 | `KOSYNC_USER`, `KOSYNC_PASS` | Their KOReader sync account (needed if `KOSYNC_URL` is set) |
 | `TARGET` | `kindlehf` (Kindle firmware ≥ 5.16.3), `kindlepw2` (older firmware) or `android` |
 
@@ -189,8 +202,9 @@ it at home.
 ## Status
 
 Early release. The settings and the boot hook were tested by hand on a Kindle
-Paperwhite (12th gen, firmware 5.18.1) with KOReader v2026.07.1; the one-tap KUAL
-actions are new. Issues and pull requests are welcome.
+Paperwhite (12th gen, firmware 5.18.1) with KOReader v2026.07.1, and a generated
+profile drives the screenshots above; the one-tap KUAL actions are new. Issues and
+pull requests are welcome.
 
 ## Credits
 
