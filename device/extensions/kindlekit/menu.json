@@ -1,0 +1,13 @@
+{
+	"items": [
+	{
+		"name": "kindle-kit",
+		"priority": -999,
+		"items": [
+		{ "name": "1. Set up KOReader", "priority": 1, "action": "bin/configure.sh", "exitmenu": true },
+		{ "name": "2. Start KOReader on boot", "priority": 2, "action": "bin/autostart-on.sh", "exitmenu": true },
+		{ "name": "Stop starting KOReader on boot", "priority": 3, "action": "bin/autostart-off.sh", "exitmenu": true }
+		]
+	}
+	]
+}

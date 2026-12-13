@@ -1,0 +1,6 @@
+# Secrets and generated output
+site.env
+personas/*.env
+!personas/example.env
+out/
+.cache/
