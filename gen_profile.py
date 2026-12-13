@@ -57,7 +57,8 @@ def main():
     site, persona, versions, out = sys.argv[1:5]
     st, p, v = read_env(site), read_env(persona), read_env(versions)
     sync = bool(st.get("KOSYNC_URL"))
-    required = ["OPDS_USER", "OPDS_PASS"] + (["KOSYNC_USER", "KOSYNC_PASS"] if sync else [])
+    # OPDS credentials are optional (public catalogs); sync always needs an account
+    required = ["KOSYNC_USER", "KOSYNC_PASS"] if sync else []
     for key in required:
         if not p.get(key):
             sys.exit(f"{persona}: {key} is empty")
@@ -74,29 +75,29 @@ def main():
         "wifi_enable_action": "turn_on",      # turn Wi-Fi on without asking (needed for auto sync)
         "quickstart_shown_version": normalized,  # skip the English quickstart guide
     })
+    server = {
+        "title": st.get("LIBRARY_TITLE") or "Biblioteca",
+        "url": st["OPDS_URL"],
+        "is_default": True,
+    }
+    if p.get("OPDS_USER"):
+        server.update(username=p["OPDS_USER"], password=p.get("OPDS_PASS", ""))
     write_lua(f"{out}/opdsplus.lua", "./settings/opdsplus.lua", {
-        "servers": [{
-            "title": st.get("LIBRARY_TITLE") or "Biblioteca",
-            "url": st["OPDS_URL"],
-            "username": p["OPDS_USER"],
-            "password": p["OPDS_PASS"],
-            "is_default": True,
-        }],
+        "servers": [server],
         "display_mode": "grid",
     })
-    kosync = {
-        "settings": {
-            "custom_server": st.get("KOSYNC_URL"),
-            "username": p["KOSYNC_USER"],
-            "userkey": hashlib.md5(p["KOSYNC_PASS"].encode()).hexdigest(),
-            "auto_sync": True,
-            "sync_forward": 2,    # SILENT: jump to the newer position without asking
-            "sync_backward": 3,   # DISABLE: never jump back
-            "checksum_method": 0, # BINARY (what Grimmory/Booklore match on)
-        }
-    }
     if sync:
-        write_lua(f"{out}/kosync.lua", "./settings/kosync.lua", kosync)
+        write_lua(f"{out}/kosync.lua", "./settings/kosync.lua", {
+            "settings": {
+                "custom_server": st["KOSYNC_URL"],
+                "username": p["KOSYNC_USER"],
+                "userkey": hashlib.md5(p["KOSYNC_PASS"].encode()).hexdigest(),
+                "auto_sync": True,
+                "sync_forward": 2,    # SILENT: jump to the newer position without asking
+                "sync_backward": 3,   # DISABLE: never jump back
+                "checksum_method": 0, # BINARY (what Grimmory/Booklore match on)
+            }
+        })
     write_lua(f"{out}/simpleui/sui_settings.lua", "./settings/simpleui/sui_settings.lua", {
         "simpleui_qa_list": ["custom_qa_1"],
         "simpleui_qa_custom_qa_1": {
