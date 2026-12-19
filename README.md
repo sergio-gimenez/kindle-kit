@@ -12,6 +12,7 @@ You build it once per person; they never see a settings menu.
 ![KOReader](https://img.shields.io/badge/KOReader-v2026.07.1-black)
 ![Kindle](https://img.shields.io/badge/Kindle-jailbroken-orange)
 ![Android](https://img.shields.io/badge/Android-supported-3ddc84)
+[![Buy me a coffee on Ko-fi](https://img.shields.io/badge/Ko--fi-buy%20me%20a%20coffee-FF6433?logo=kofi&logoColor=white)](https://ko-fi.com/sergiogimenez)
 
 </div>
 
